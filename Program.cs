@@ -4,11 +4,12 @@ class Program
 {
     static void Main(string[] args)
     {
-        // Skapa ett objekt av vår klass. Konstruktorn fyller då arrayen.
+        // Skapar objektet maj. Konstruktorn laddar in temperaturerna direkt.
         Temperaturmatning maj = new Temperaturmatning();
 
-        // Anropa metoden via objektet
+        // Kör analyserna genom att använda objektets metoder
         maj.SkrivUtAlla();
         Console.WriteLine($"Medeltemperatur: {maj.BeraknaMedel():F1} grader");
+        maj.SkrivUtHogsta();
     }
 }

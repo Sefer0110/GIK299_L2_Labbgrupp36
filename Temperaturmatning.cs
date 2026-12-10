@@ -46,4 +46,28 @@ public class Temperaturmatning
         // (double) behövs så att svaret får decimaler.
         return (double)summa / temperaturer.Length;
     }
+    
+    // User story 3: visar dagen/dagarna med högst temperatur.
+    // Två loopar: först hitta högsta värdet, sen skriva ut alla dagar med det värdet.
+    public void SkrivUtHogsta()
+    {
+        int hogsta = temperaturer[0];
+
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] > hogsta)
+            {
+                hogsta = temperaturer[i];
+            }
+        }
+
+        Console.WriteLine($"Högsta temperatur: {hogsta} grader, uppmätt:");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == hogsta)
+            {
+                Console.WriteLine($"  {i + 1} maj");
+            }
+        }
+    }
 }
