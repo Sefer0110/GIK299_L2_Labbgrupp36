@@ -11,5 +11,7 @@ class Program
         maj.SkrivUtAlla();
         Console.WriteLine($"Medeltemperatur: {maj.BeraknaMedel():F1} grader");
         maj.SkrivUtHogsta();
+        maj.SkrivUtLagsta();
+        Console.WriteLine($"Median: {maj.BeraknaMedian():F1} grader");
     }
 }

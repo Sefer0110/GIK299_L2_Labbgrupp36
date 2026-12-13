@@ -70,4 +70,54 @@ public class Temperaturmatning
             }
         }
     }
+    
+    // User story 4: visar dagen/dagarna med lägst temperatur.
+    // Två loopar: först hitta lägsta värdet, sen skriva ut alla dagar med det värdet.
+    public void SkrivUtLagsta()
+    {
+        int lagsta = temperaturer[0];
+
+        for (int i = 1; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] < lagsta)
+            {
+                lagsta = temperaturer[i];
+            }
+        }
+
+        Console.WriteLine($"Lägsta temperatur: {lagsta} grader, uppmätt:");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] == lagsta)
+            {
+                Console.WriteLine($"  {i + 1} maj");
+            }
+        }
+    }
+    
+    // User story 5: räknar ut medianen.
+    // Vi sorterar en kopia så att originalet behåller ordningen 1 till 31 maj.
+    public double BeraknaMedian()
+    {
+        int[] kopia = new int[temperaturer.Length];
+        
+        // Kopierar varje temperatur en i taget till den nya arrayen
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            kopia[i] = temperaturer[i];
+        }
+        Array.Sort(kopia);
+
+        int mitten = kopia.Length / 2;
+
+        // Udda antal: ett värde i mitten. Jämnt antal: medel av de två i mitten.
+        if (kopia.Length % 2 == 1)
+        {
+            return kopia[mitten];
+        }
+        else
+        {
+            return (kopia[mitten - 1] + kopia[mitten]) / 2.0;
+        }
+    }
 }
