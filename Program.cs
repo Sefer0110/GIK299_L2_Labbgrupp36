@@ -31,5 +31,16 @@ class Program
         {
             Console.WriteLine("Ogiltigt val.");
         }
+        // User story 7: användaren anger ett tröskelvärde.
+        Console.WriteLine("Ange en temperatur att filtrera över:");
+
+        if (int.TryParse(Console.ReadLine(), out int grans))
+        {
+            maj.FiltreraTemperaturer(grans);
+        }
+        else
+        {
+            Console.WriteLine("Ogiltig temperatur.");
+        }
     }
 }

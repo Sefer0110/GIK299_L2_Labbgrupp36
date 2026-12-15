@@ -150,4 +150,28 @@ public class Temperaturmatning
             Console.WriteLine($"  {dagar[i]} maj: {kopia[i]} grader");
         }
     }
+    // User story 7: visar dagar med temperatur över ett angivet värde.
+    public void FiltreraTemperaturer(int grans)
+    {
+        Console.WriteLine($"Dagar med temperatur över {grans} grader:");
+
+        bool hittad = false;
+
+        // Går igenom originalarrayen för att behålla rätt datum.
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (temperaturer[i] > grans)
+            {
+                Console.WriteLine($"  {i + 1} maj: {temperaturer[i]} grader");
+                hittad = true;
+            }
+        }
+
+        // Meddelar användaren om inga dagar uppfyller villkoret.
+        if (!hittad)
+        {
+            Console.WriteLine("Inga dagar överstiger den angivna temperaturen.");
+        }
+    }
+    
 }
