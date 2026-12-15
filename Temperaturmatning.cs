@@ -120,4 +120,34 @@ public class Temperaturmatning
             return (kopia[mitten - 1] + kopia[mitten]) / 2.0;
         }
     }
+    // User story 6: sorterar temperaturerna i stigande eller fallande ordning.
+// Vi använder kopior för att behålla originalets datumordning.
+    public void SorteraTemperaturer(bool stigande)
+    {
+        int[] kopia = new int[temperaturer.Length];
+        int[] dagar = new int[temperaturer.Length];
+
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            kopia[i] = temperaturer[i];
+            dagar[i] = i + 1;
+        }
+
+        // Sorterar temperaturerna och flyttar med tillhörande dagar.
+        Array.Sort(kopia, dagar);
+
+        // Vänder båda arrayerna om fallande ordning valts.
+        if (!stigande)
+        {
+            Array.Reverse(kopia);
+            Array.Reverse(dagar);
+        }
+
+        Console.WriteLine("Sorterade temperaturer:");
+
+        for (int i = 0; i < kopia.Length; i++)
+        {
+            Console.WriteLine($"  {dagar[i]} maj: {kopia[i]} grader");
+        }
+    }
 }

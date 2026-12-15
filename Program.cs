@@ -13,5 +13,23 @@ class Program
         maj.SkrivUtHogsta();
         maj.SkrivUtLagsta();
         Console.WriteLine($"Median: {maj.BeraknaMedian():F1} grader");
+        // User story 6: användaren väljer sorteringsordning.
+        Console.WriteLine("1. Stigande ordning");
+        Console.WriteLine("2. Fallande ordning");
+
+        string val = Console.ReadLine() ?? "";
+
+        if (val == "1")
+        {
+            maj.SorteraTemperaturer(true);
+        }
+        else if (val == "2")
+        {
+            maj.SorteraTemperaturer(false);
+        }
+        else
+        {
+            Console.WriteLine("Ogiltigt val.");
+        }
     }
 }
