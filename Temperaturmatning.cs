@@ -19,7 +19,7 @@ public class Temperaturmatning
             12
         };
     }
-    
+
     // User story 1: skriver ut temperaturen för varje dag i maj.
     public void SkrivUtAlla()
     {
@@ -30,8 +30,8 @@ public class Temperaturmatning
             Console.WriteLine($"  {i + 1} maj: {temperaturer[i]} grader");
         }
     }
-    
-    
+
+
     // User story 2: räknar ut medeltemperaturen för maj.
     public double BeraknaMedel()
     {
@@ -46,7 +46,7 @@ public class Temperaturmatning
         // (double) behövs så att svaret får decimaler.
         return (double)summa / temperaturer.Length;
     }
-    
+
     // User story 3: visar dagen/dagarna med högst temperatur.
     // Två loopar: först hitta högsta värdet, sen skriva ut alla dagar med det värdet.
     public void SkrivUtHogsta()
@@ -70,7 +70,7 @@ public class Temperaturmatning
             }
         }
     }
-    
+
     // User story 4: visar dagen/dagarna med lägst temperatur.
     // Två loopar: först hitta lägsta värdet, sen skriva ut alla dagar med det värdet.
     public void SkrivUtLagsta()
@@ -94,18 +94,19 @@ public class Temperaturmatning
             }
         }
     }
-    
+
     // User story 5: räknar ut medianen.
     // Vi sorterar en kopia så att originalet behåller ordningen 1 till 31 maj.
     public double BeraknaMedian()
     {
         int[] kopia = new int[temperaturer.Length];
-        
+
         // Kopierar varje temperatur en i taget till den nya arrayen
         for (int i = 0; i < temperaturer.Length; i++)
         {
             kopia[i] = temperaturer[i];
         }
+
         Array.Sort(kopia);
 
         int mitten = kopia.Length / 2;
@@ -120,6 +121,7 @@ public class Temperaturmatning
             return (kopia[mitten - 1] + kopia[mitten]) / 2.0;
         }
     }
+
     // User story 6: sorterar temperaturerna i stigande eller fallande ordning.
 // Vi använder kopior för att behålla originalets datumordning.
     public void SorteraTemperaturer(bool stigande)
@@ -150,6 +152,7 @@ public class Temperaturmatning
             Console.WriteLine($"  {dagar[i]} maj: {kopia[i]} grader");
         }
     }
+
     // User story 7: visar dagar med temperatur över ett angivet värde.
     public void FiltreraTemperaturer(int grans)
     {
@@ -173,5 +176,89 @@ public class Temperaturmatning
             Console.WriteLine("Inga dagar överstiger den angivna temperaturen.");
         }
     }
-    
+
+    // User story 8: visar vald dag och dagen före och efter.
+    // 1 maj har ingen dag före och 31 maj har ingen dag efter.
+    public void SkrivUtDagMedGrannar(int dag)
+    {
+        int index = dag - 1;
+
+        if (index > 0)
+        {
+            Console.WriteLine($"  {dag - 1} maj: {temperaturer[index - 1]} grader");
+        }
+        else
+        {
+            Console.WriteLine("  Det finns ingen dag före 1 maj.");
+        }
+
+        Console.WriteLine($"  {dag} maj: {temperaturer[index]} grader (vald dag)");
+
+        if (index < temperaturer.Length - 1)
+        {
+            Console.WriteLine($"  {dag + 1} maj: {temperaturer[index + 1]} grader");
+        }
+        else
+        {
+            Console.WriteLine("  Det finns ingen dag efter 31 maj.");
+        }
+    }
+
+    // User story 9: visar den eller de vanligaste temperaturerna.
+    // antal[i] sparar hur många dagar som har samma temperatur som dag i.
+    public void SkrivUtVanligaste()
+    {
+        int[] antal = new int[temperaturer.Length];
+
+        // Räknar för varje dag hur många dagar som har samma temperatur
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            for (int j = 0; j < temperaturer.Length; j++)
+            {
+                if (temperaturer[j] == temperaturer[i])
+                {
+                    antal[i]++;
+                }
+            }
+        }
+
+        // Hittar det högsta antalet
+        int mest = 0;
+        for (int i = 0; i < antal.Length; i++)
+        {
+            if (antal[i] > mest)
+            {
+                mest = antal[i];
+            }
+        }
+
+        // Om högsta antalet är 1 finns inga dubbletter
+        if (mest == 1)
+        {
+            Console.WriteLine("Ingen temperatur förekommer mer än en gång.");
+            return;
+        }
+
+        Console.WriteLine($"Vanligaste temperatur (förekommer {mest} gånger):");
+        for (int i = 0; i < temperaturer.Length; i++)
+        {
+            if (antal[i] == mest)
+            {
+                // Kollar om samma temperatur redan skrivits ut tidigare
+                bool redanUtskriven = false;
+                for (int j = 0; j < i; j++)
+                {
+                    if (temperaturer[j] == temperaturer[i])
+                    {
+                        redanUtskriven = true;
+                    }
+                }
+
+                if (!redanUtskriven)
+                {
+                    Console.WriteLine($"  {temperaturer[i]} grader");
+                }
+            }
+        }
+    }
 }
