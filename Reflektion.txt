@@ -1,0 +1,7 @@
+﻿Reflektion – Labb 2
+
+Vi använder en array med 31 platser eftersom vårt program utgår från temperaturerna under maj månad. Det fungerar bra för vår uppgift eftersom vi redan vet hur många dagar som ska hanteras.
+
+Om vi skulle vilja lägga till fler månader eller dagar hade vi behövt anpassa arrayens storlek och vissa delar av koden. Vi hade även kunnat använda en lista för att göra programmet mer flexibelt.
+
+En begränsning med vårt program är att det är byggt för en specifik månad. Om vi skulle utveckla programmet vidare hade vi kunnat göra det möjligt för användaren att själv välja vilken månad och hur många dagar som ska analyseras.
